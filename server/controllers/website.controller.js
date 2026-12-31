@@ -249,8 +249,9 @@ export const getWebsiteById = async (req, res) => {
     return res.status(200).json(website);
 
   } catch (error) {
+    console.error('getWebsiteById error:', error);
     return res.status(400).json({
-      message: `getWebsiteById error : ${error}`
+      message: 'Unable to retrieve website.'
     });
   }
 };
