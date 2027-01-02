@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Generate AI summary
         id: inference
-        uses: actions/ai-inference@v1
+        uses: actions/ai-inference@v3
         with:
           prompt: |
             You are summarizing a GitHub issue for the SiteForge project.
