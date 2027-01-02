@@ -2,9 +2,16 @@
 # Authentication
 authentication:
   - changed-files:
-      - any-glob-to-any-file: 'server/controllers/auth*'
-      - any-glob-to-any-file: 'server/routes/auth*'
-      - any-glob-to-any-file: 'server/models/user*'
+      - any-glob-to-any-file:
+          - 'server/controllers/auth*'
+          - 'server/routes/auth*'
+          - 'server/models/user*'
+          - 'server/middlewares/**'
+
+# Backend
+backend:
+  - changed-files:
+      - any-glob-to-any-file: 'server/**'
 
 # Controllers
 controllers:
@@ -21,28 +28,82 @@ routes:
   - changed-files:
       - any-glob-to-any-file: 'server/routes/**'
 
+# Middlewares
+middlewares:
+  - changed-files:
+      - any-glob-to-any-file: 'server/middlewares/**'
+
 # Database
 database:
   - changed-files:
-      - any-glob-to-any-file: 'server/config/db.js'
-      - any-glob-to-any-file: 'server/models/**'
+      - any-glob-to-any-file:
+          - 'server/config/db.js'
+          - 'server/models/**'
+
+# Utilities
+utils:
+  - changed-files:
+      - any-glob-to-any-file: 'server/utils/**'
 
 # Server configuration
 server-config:
   - changed-files:
-      - any-glob-to-any-file: 'server/utils/**'
-# utils configuration
-server-config:
+      - any-glob-to-any-file:
+          - 'server/config/**'
+          - 'server/index.js'
+          - 'server/eslint.config.js'
+
+# Frontend
+frontend:
   - changed-files:
-      - any-glob-to-any-file: 'server/config/**'
+      - any-glob-to-any-file: 'client/src/**'
+
+# Components
+components:
+  - changed-files:
+      - any-glob-to-any-file: 'client/src/components/**'
+
+# Pages
+pages:
+  - changed-files:
+      - any-glob-to-any-file: 'client/src/pages/**'
+
+# Hooks
+hooks:
+  - changed-files:
+      - any-glob-to-any-file: 'client/src/hooks/**'
+
+# State management
+state-management:
+  - changed-files:
+      - any-glob-to-any-file: 'client/src/redux/**'
+
+# Frontend assets
+assets:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'client/src/assets/**'
+          - 'client/public/**'
+
+# Client configuration
+client-config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'client/package.json'
+          - 'client/package-lock.json'
+          - 'client/vite.config.js'
+          - 'client/eslint.config.js'
+          - 'client/index.html'
+          - 'client/.gitignore'
 
 # Dependencies
 dependencies:
   - changed-files:
-      - any-glob-to-any-file: 'server/package.json'
-      - any-glob-to-any-file: 'server/package-lock.json'
-      - any-glob-to-any-file: 'client/package.json'
-      - any-glob-to-any-file: 'client/package-lock.json'
+      - any-glob-to-any-file:
+          - 'server/package.json'
+          - 'server/package-lock.json'
+          - 'client/package.json'
+          - 'client/package-lock.json'
 
 # CI/CD
 ci/cd:
@@ -52,27 +113,24 @@ ci/cd:
 # GitHub configuration
 github-config:
   - changed-files:
-      - any-glob-to-any-file: '.github/dependabot.yml'
-      - any-glob-to-any-file: '.github/labeler.yml'
-      - any-glob-to-any-file: '.github/pull_request_template.md'
+      - any-glob-to-any-file: '.github/**'
 
 # General configuration
 configuration:
   - changed-files:
-      - any-glob-to-any-file: 'server/eslint.config.js'
-      - any-glob-to-any-file: '.gitignore'
-      - any-glob-to-any-file: '**/.env.example'
+      - any-glob-to-any-file:
+          - '.gitignore'
+          - '**/.env.example'
+          - 'server/eslint.config.js'
 
 # Environment
 environment:
   - changed-files:
-      - any-glob-to-any-file: '**/.env'
-      - any-glob-to-any-file: '**/.env.example'
+      - any-glob-to-any-file: '**/.env*'
 
 # Documentation
 documentation:
   - changed-files:
-      - any-glob-to-any-file: '*.md'
       - any-glob-to-any-file: '**/*.md'
 
 # License
@@ -83,6 +141,8 @@ license:
 # Security
 security:
   - changed-files:
-      - any-glob-to-any-file: 'server/middleware/auth*'
-      - any-glob-to-any-file: 'server/middleware/security*'
-      - any-glob-to-any-file: 'server/config/cors*'
+      - any-glob-to-any-file:
+          - 'server/middlewares/**'
+          - 'server/controllers/auth*'
+          - 'server/routes/auth*'
+          - 'server/config/cors*'
