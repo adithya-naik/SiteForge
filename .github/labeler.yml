@@ -30,6 +30,10 @@ database:
 # Server configuration
 server-config:
   - changed-files:
+      - any-glob-to-any-file: 'server/utils/**'
+# utils configuration
+server-config:
+  - changed-files:
       - any-glob-to-any-file: 'server/config/**'
 
 # Dependencies
