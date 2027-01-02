@@ -26,6 +26,7 @@ jobs:
               ["controllers", "0075ca"],
               ["models", "7057ff"],
               ["routes", "008672"],
+              ["utils", "008672"],
               ["database", "fbca04"],
               ["server-config", "c5def5"],
               ["dependencies", "0366d6"],
