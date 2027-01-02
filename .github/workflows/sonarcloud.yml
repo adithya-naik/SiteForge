@@ -1,57 +1,42 @@
+
 name: SonarCloud Analysis
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened]
+
   push:
     branches:
       - main
 
 permissions:
   contents: read
+  pull-requests: read
+
+concurrency:
+  group: sonarcloud-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sonarcloud:
-    name: SonarCloud
+    name: SonarCloud Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Do not expose the SonarCloud token to untrusted fork PRs.
+    # Dependabot uses its separately configured Dependabot secret.
+    if: >
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository ||
+      github.actor == 'dependabot[bot]'
 
     steps:
-      # ✅ Checkout repo
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
-          fetch-depth: 0   # required for SonarCloud
+          fetch-depth: 0
 
-      # ✅ Setup Node
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 20
-
-      # ======================
-      # 🔹 CLIENT
-      # ======================
-      - name: Install client dependencies
-        working-directory: ./client
-        run: npm install
-
-      - name: Build client
-        working-directory: ./client
-        run: npm run build
-
-      # ======================
-      # 🔹 SERVER
-      # ======================
-      - name: Install server dependencies
-        working-directory: ./server
-        run: npm install
-
-      # ======================
-      # 🔍 SONARCLOUD SCAN
-      # ======================
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@v2
-        with:
-          projectBaseDir: .
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

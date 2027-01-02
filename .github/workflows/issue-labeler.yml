@@ -1,0 +1,85 @@
+
+name: Issue Labeler
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    name: Automatically Label Issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Detect and apply labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.issue.title.toLowerCase();
+
+            const rules = [
+              {
+                terms: ["bug", "fix", "error", "crash", "broken"],
+                label: "bug",
+                color: "d73a4a",
+                description: "Something is not working"
+              },
+              {
+                terms: ["add", "implement", "feature", "setup"],
+                label: "enhancement",
+                color: "a2eeef",
+                description: "New feature or improvement"
+              },
+              {
+                terms: ["prettier", "lint", "ci", "workflow"],
+                label: "dx",
+                color: "0075ca",
+                description: "Developer experience and tooling"
+              },
+              {
+                terms: ["terms", "privacy", "readme", "documentation"],
+                label: "documentation",
+                color: "7057ff",
+                description: "Documentation improvements"
+              }
+            ];
+
+            const matched = rules.filter(rule =>
+              rule.terms.some(term => title.includes(term))
+            );
+
+            if (matched.length === 0) {
+              console.log("No matching labels found.");
+              return;
+            }
+
+            for (const rule of matched) {
+              try {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name: rule.label,
+                  color: rule.color,
+                  description: rule.description
+                });
+              } catch (error) {
+                if (error.status !== 422) {
+                  throw error;
+                }
+              }
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: matched.map(rule => rule.label)
+            });
+
+            console.log(
+              `Applied labels: ${matched.map(rule => rule.label).join(", ")}`
+            );

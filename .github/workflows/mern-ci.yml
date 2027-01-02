@@ -1,0 +1,80 @@
+
+name: MERN CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mern-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # Checkout
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+
+      # -------------------------
+      # BACKEND
+      # -------------------------
+
+      - name: Install backend dependencies
+        working-directory: ./server
+        run: npm ci --no-audit --fund=false
+
+      - name: Lint backend
+        working-directory: ./server
+        run: npm run lint
+
+      # -------------------------
+      # FRONTEND
+      # -------------------------
+
+      - name: Install frontend dependencies
+        working-directory: ./client
+        run: npm ci --no-audit --fund=false
+
+      - name: Lint frontend
+        working-directory: ./client
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: ./client
+        run: npm run build
+
+      # -------------------------
+      # SUMMARY
+      # -------------------------
+
+      - name: CI Summary
+        if: always()
+        run: |
+          echo "## SiteForge CI Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Repository: $GITHUB_REPOSITORY" >> $GITHUB_STEP_SUMMARY
+          echo "Branch: $GITHUB_REF_NAME" >> $GITHUB_STEP_SUMMARY
+          echo "Triggered by: $GITHUB_ACTOR" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Backend lint, frontend lint and build results are shown above." >> $GITHUB_STEP_SUMMARY
