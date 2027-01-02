@@ -1,14 +1,31 @@
+
 version: 2
 
 updates:
   # Backend dependencies
-  - package-ecosystem: "npm"
-    directory: "/server"
+  - package-ecosystem: npm
+    directory: /server
     schedule:
-      interval: "weekly"
+      interval: weekly
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
 
   # Frontend dependencies
-  - package-ecosystem: "npm"
-    directory: "/client"
+  - package-ecosystem: npm
+    directory: /client
     schedule:
-      interval: "weekly"
+      interval: weekly
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+
+  # GitHub Actions dependencies
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    labels:
+      - ci/cd
+      - dependencies

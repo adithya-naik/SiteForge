@@ -1,0 +1,61 @@
+
+name: PR Labeler
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    name: Label PR Based on Changed Files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Ensure PR labels exist
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const labels = [
+              ["authentication", "d73a4a"],
+              ["controllers", "0075ca"],
+              ["models", "7057ff"],
+              ["routes", "008672"],
+              ["database", "fbca04"],
+              ["server-config", "c5def5"],
+              ["dependencies", "0366d6"],
+              ["ci/cd", "5319e7"],
+              ["github-config", "bfd4f2"],
+              ["configuration", "e4e669"],
+              ["environment", "f9d0c4"],
+              ["documentation", "0075ca"],
+              ["license", "d4c5f9"],
+              ["security", "b60205"]
+            ];
+
+            for (const [name, color] of labels) {
+              try {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name,
+                  color
+                });
+              } catch (error) {
+                if (error.status !== 422) {
+                  throw error;
+                }
+              }
+            }
+
+      - name: Apply changed-file labels
+        uses: actions/labeler@v6
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          configuration-path: .github/labeler.yml
+          sync-labels: false

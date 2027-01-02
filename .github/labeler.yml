@@ -1,78 +1,84 @@
-# ─── Auth ────────────────────────────────────────────────────
+
+# Authentication
 authentication:
   - changed-files:
-    - any-glob-to-any-file: 'server/controllers/auth*'
-    - any-glob-to-any-file: 'server/routes/auth*'
-    - any-glob-to-any-file: 'server/models/user*'
+      - any-glob-to-any-file: 'server/controllers/auth*'
+      - any-glob-to-any-file: 'server/routes/auth*'
+      - any-glob-to-any-file: 'server/models/user*'
 
-# ─── MVC Layers ──────────────────────────────────────────────
+# Controllers
 controllers:
   - changed-files:
-    - any-glob-to-any-file: 'server/controllers/**'
+      - any-glob-to-any-file: 'server/controllers/**'
 
+# Models
 models:
   - changed-files:
-    - any-glob-to-any-file: 'server/models/**'
+      - any-glob-to-any-file: 'server/models/**'
 
+# Routes
 routes:
   - changed-files:
-    - any-glob-to-any-file: 'server/routes/**'
+      - any-glob-to-any-file: 'server/routes/**'
 
-# ─── Database ────────────────────────────────────────────────
+# Database
 database:
   - changed-files:
-    - any-glob-to-any-file: 'server/config/db.js'
+      - any-glob-to-any-file: 'server/config/db.js'
+      - any-glob-to-any-file: 'server/models/**'
 
-# ─── Server Config ───────────────────────────────────────────
+# Server configuration
 server-config:
   - changed-files:
-    - any-glob-to-any-file: 'server/config/**'
+      - any-glob-to-any-file: 'server/config/**'
 
-# ─── Dependencies ────────────────────────────────────────────
+# Dependencies
 dependencies:
   - changed-files:
-    - any-glob-to-any-file: 'server/package.json'
-    - any-glob-to-any-file: 'server/package-lock.json'
+      - any-glob-to-any-file: 'server/package.json'
+      - any-glob-to-any-file: 'server/package-lock.json'
+      - any-glob-to-any-file: 'client/package.json'
+      - any-glob-to-any-file: 'client/package-lock.json'
 
-# ─── CI/CD ───────────────────────────────────────────────────
+# CI/CD
 ci/cd:
   - changed-files:
-    - any-glob-to-any-file: '.github/workflows/**'
+      - any-glob-to-any-file: '.github/workflows/**'
 
-# ─── GitHub Config ───────────────────────────────────────────
+# GitHub configuration
 github-config:
   - changed-files:
-    - any-glob-to-any-file: '.github/dependabot.yml'
-    - any-glob-to-any-file: '.github/pull_request_template.md'
-    - any-glob-to-any-file: '.github/auto_assign.yml'
-    - any-glob-to-any-file: '.github/labeler.yml'
+      - any-glob-to-any-file: '.github/dependabot.yml'
+      - any-glob-to-any-file: '.github/labeler.yml'
+      - any-glob-to-any-file: '.github/pull_request_template.md'
 
-# ─── Configuration ───────────────────────────────────────────
+# General configuration
 configuration:
   - changed-files:
-    - any-glob-to-any-file: 'server/eslint.config.js'
-    - any-glob-to-any-file: '.gitignore'
+      - any-glob-to-any-file: 'server/eslint.config.js'
+      - any-glob-to-any-file: '.gitignore'
+      - any-glob-to-any-file: '**/.env.example'
 
-# ─── Environment ─────────────────────────────────────────────
+# Environment
 environment:
   - changed-files:
-    - any-glob-to-any-file: '**/.env'
-    - any-glob-to-any-file: '**/.env.example'
+      - any-glob-to-any-file: '**/.env'
+      - any-glob-to-any-file: '**/.env.example'
 
-# ─── Docs ────────────────────────────────────────────────────
+# Documentation
 documentation:
   - changed-files:
-    - any-glob-to-any-file: '*.md'
-    - any-glob-to-any-file: '**/*.md'
+      - any-glob-to-any-file: '*.md'
+      - any-glob-to-any-file: '**/*.md'
 
-# ─── License ─────────────────────────────────────────────────
+# License
 license:
   - changed-files:
-    - any-glob-to-any-file: 'LICENSE'
+      - any-glob-to-any-file: 'LICENSE'
 
-# ─── Security ────────────────────────────────────────────────
+# Security
 security:
   - changed-files:
-    - any-glob-to-any-file: 'server/middleware/auth*'
-    - any-glob-to-any-file: 'server/middleware/security*'
-    - any-glob-to-any-file: 'server/config/cors*'
+      - any-glob-to-any-file: 'server/middleware/auth*'
+      - any-glob-to-any-file: 'server/middleware/security*'
+      - any-glob-to-any-file: 'server/config/cors*'
